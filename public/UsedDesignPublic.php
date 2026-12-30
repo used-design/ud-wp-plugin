@@ -131,8 +131,8 @@ class UsedDesignPublic {
 			'show' => false,
 		), $atts );
 
-		$apiToken = get_option('useddesign_api_token');
-        $url = ($attributes['global']) ? USEDDESIGN_API_URL . '/offer/global?api_token=' . $apiToken . '&status=online' : USEDDESIGN_API_URL . '/offer?api_token=' . $apiToken . '&status=online';
+		$apiToken = trim((string) get_option('useddesign_api_token'));
+        $url = ($attributes['global']) ? USEDDESIGN_API_URL . '/offer/global?status=online' : USEDDESIGN_API_URL . '/offer?status=online';
 
         // Filter by seller
         if ($attributes['seller'])
@@ -178,7 +178,7 @@ class UsedDesignPublic {
         	CURLOPT_RETURNTRANSFER => 1,
         	CURLOPT_CONNECTTIMEOUT => 10,
         	CURLOPT_FAILONERROR => true,
-        	CURLOPT_HTTPHEADER => array('Accept: application/json'),
+        	CURLOPT_HTTPHEADER => array('Accept: application/json', 'Authorization: Bearer ' . $apiToken),
         ));
 
 

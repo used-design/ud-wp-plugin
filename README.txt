@@ -4,7 +4,7 @@ Donate link: https://www.used-design.com/
 Tags: used-design
 Requires at least: 4.0
 Tested up to: 4.8.3
-Stable tag: 0.2.4
+Stable tag: 0.2.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,9 @@ So installieren Sie das used-design Wordpress PlugIn
 1. Folgen Sie der Anleitung im "Settings / used-design" menu von WordPress
 
 == Changelog ==
+
+= 0.2.5 =
+* API Token wird im Authorization Header statt in der URL gesendet, damit funktionieren auch die neuen API-Zugangstoken
 
 = 0.1 =
 * Erstes Release
