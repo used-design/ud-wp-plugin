@@ -31,7 +31,7 @@ function used_design_plugin_options_page() {
     // If they did, this hidden field will be set to 'Y'
     if( isset($_POST[ $hidden_field_name ]) && $_POST[ $hidden_field_name ] == 'Y' ) {
         // Read their posted value
-        $opt_val = $_POST[ $data_field_name ];
+        $opt_val = trim( $_POST[ $data_field_name ] );
 
         // Save the posted value in the database
         update_option( $opt_name, $opt_val );
@@ -57,7 +57,7 @@ function used_design_plugin_options_page() {
             <p>used-design API Token: 
                 <input type="text" name="<?php echo $data_field_name; ?>" value="<?php echo $opt_val; ?>" size="60">
             </p>
-            <small>Ihren persönlichen API Token finden Sie auf der used-design Webseite unter <a href="https://www.used-design.com/user/links" target="_blank">Webseite verlinken</a></small>
+            <small>Legen Sie auf der used-design Webseite unter <a href="https://www.used-design.com/user/links" target="_blank">Links</a> einen API-Zugangstoken an und tragen Sie ihn hier vollständig ein. Er wird dort nur einmal angezeigt.</small>
 
             <p class="submit">
                 <input type="submit" name="Submit" class="button-primary" value="Speichern" />
